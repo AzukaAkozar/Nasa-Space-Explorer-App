@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA Space Explorer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Starfield background layer -->
+  <div class="starfield" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-lockup">
+        <span class="logo-badge">NASA</span>
+        <span class="logo-title">Space&nbsp;Explorer</span>
+      </div>
+      <p class="header-tag">Astronomy Picture of the Day &mdash; Archive Browser</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Controls -->
+    <section class="controls" aria-label="Date range selection">
+      <div class="control-group">
+        <label for="start-date">Start date</label>
+        <input type="date" id="start-date" />
+      </div>
+      <div class="control-group">
+        <label for="end-date">End date</label>
+        <input type="date" id="end-date" />
+      </div>
+      <button id="fetch-button" class="fetch-btn">
+        <span>Get Space Images</span>
+      </button>
+    </section>
+
+    <p id="date-error" class="date-error" role="alert" aria-live="polite"></p>
+
+    <!-- Did You Know / random space fact -->
+    <section class="fact-strip" aria-label="Space fact">
+      <span class="fact-eyebrow">Did You Know?</span>
+      <p id="space-fact" class="fact-text"></p>
+    </section>
+
+    <!-- Status / loading -->
+    <p id="status-message" class="status-message" aria-live="polite"></p>
+
+    <!-- Gallery -->
+    <section id="gallery" class="gallery" aria-label="Space image gallery">
+      <div class="placeholder">
+        <div class="placeholder-icon">🔭</div>
+        <p>Select a date range and click <strong>Get Space Images</strong> to explore the cosmos.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with the public NASA APOD API &middot; Not an official NASA product</p>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+      <div id="modal-media-wrap" class="modal-media-wrap"></div>
+      <div class="modal-body">
+        <p id="modal-date" class="modal-date"></p>
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-explanation" class="modal-explanation"></p>
+        <p id="modal-copyright" class="modal-copyright"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="dateRange.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
