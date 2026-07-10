@@ -4,7 +4,7 @@
 // --- Configuration -----------------------------------------------------
 // Swap in your own key from https://api.nasa.gov for real use — DEMO_KEY
 // works for testing but is capped at 30 requests/hour and 50/day.
-const NASA_API_KEY = "DEMO_KEY";
+const NASA_API_KEY = "wV6CtgD1oa74i8abyTyRPiemeXISmqGQ0Jv5lmMx";
 const APOD_ENDPOINT = "https://api.nasa.gov/planetary/apod";
 
 // --- Element references --------------------------------------------------
